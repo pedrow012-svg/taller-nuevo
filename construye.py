@@ -6,6 +6,7 @@ Uso:  python3 construye.py
 """
 import html
 import os
+from urllib.parse import quote as _quote
 import glob
 import re
 import markdown
@@ -15,6 +16,59 @@ ARTICULOS = os.path.join(AQUI, "articulos")
 SITIO = os.path.join(AQUI, "sitio")
 CSS = os.path.join(AQUI, "plantilla", "estilo.css")
 ENTRADA = os.path.join(AQUI, "plantilla", "entrada.html")
+INDEXNOW_CLAVE = "ef712d55bfa6505f1a85ce7d9ef26244"   # clave de IndexNow (indexnow.org, 20-11-2026)
+BASE = "https://taller.dantehef.dev"
+# ── la marca y la casa detrás (decisión de Pedro, 21-11-2026) ──────────────
+# El nombre a secas —«El Taller»— es genérico: buscado, salen panaderías y
+# restaurantes. El nombre COMPLETO es el que se declara a los buscadores; la
+# marca visible sigue corta. Y la Organization dice a quién pertenece: sameAs
+# y parentOrganization son lo que la convierte en ENTIDAD y no en un anónimo.
+CASA = "https://dantehef.dev"
+PIEL = "https://piel.dantehef.dev"
+NOMBRE = "El Taller"
+NOMBRE_COMPLETO = "El Taller de DanteHef"
+ORGANIZACION = {"@type": "Organization", "name": NOMBRE_COMPLETO, "url": BASE + "/",
+                "sameAs": [CASA, PIEL],
+                "parentOrganization": {"@type": "Organization",
+                                       "name": "DanteHef", "url": CASA}}
+
+# El sello de la pestaña del navegador: el mismo ET del encabezado, en SVG
+# (1 KB, sin fuentes, nítido en cualquier pantalla).
+FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<rect width="32" height="32" rx="8" fill="#0a0a0a"/>
+<rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="none" stroke="#00f2ff" stroke-width="1.2" opacity=".55"/>
+<text x="16" y="22" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14"
+ font-weight="700" fill="#00f2ff" text-anchor="middle">ET</text>
+</svg>
+"""
+
+
+def cabeza(titulo, descripcion, ruta, imagen=True, tipo="website", fecha="", jsonld=""):
+    """Todo lo que le dice a un buscador qué es esta página y dónde está.
+
+    Sin esto Google puede indexar, pero nadie le ha dicho el nombre propio del
+    sitio ni cuál es la dirección buena: la canónica evita que el dominio y
+    github.io se peleen por la misma página.
+    """
+    import json
+    url = BASE + "/" + ruta
+    og_img = BASE + "/img/portada-ia.jpg"
+    etiquetas = [
+        '<link rel="canonical" href="%s">' % url,
+        '<meta name="theme-color" content="#0a0a0a">',
+        '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+        '<meta property="og:site_name" content="%s">' % NOMBRE_COMPLETO,
+        '<meta property="og:locale" content="es_ES">',
+        '<meta property="og:url" content="%s">' % url,
+        '<meta name="twitter:card" content="summary_large_image">',
+    ]
+    if imagen:
+        etiquetas += ['<meta property="og:image" content="%s">' % og_img,
+                      '<meta name="twitter:image" content="%s">' % og_img]
+    if jsonld:
+        etiquetas.append('<script type="application/ld+json">%s</script>'
+                         % json.dumps(jsonld, ensure_ascii=False))
+    return "\n".join(etiquetas)
 
 SELLO = """<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0a458"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#g)"/><path d="M8 22V10h3v9h5v3H8zm9 0V10h7v3h-4v9h-3z" fill="#fff"/></svg>"""
 
@@ -27,7 +81,7 @@ PIE = """<footer>
 <p>Todo lo que hay aquí se ha medido en una máquina concreta y se puede repetir. Cuando no se pudo medir,
 se dice. Los números llevan su fecha y su comando.</p>
 <p>Texto bajo <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p>
-<p class="sello-pie">El Taller · taller.dantehef.dev</p>
+<p class="sello-pie">El Taller de DanteHef · taller.dantehef.dev</p>
 </footer>"""
 # ── La ventana de preguntas. Es un chat DE VERDAD a medias: el aspecto es de chat,
 # pero detrás no hay servidor; el formulario abre el correo de quien escribe.
@@ -40,12 +94,10 @@ qué máquina era, o qué crees que medimos mal. Si la pregunta tiene respuesta 
 <div class="burbuja yo">¿Y si quiero que se repita una prueba con otro modelo?</div>
 <div class="burbuja ellos">Se pide y se prueba, si la máquina está libre. Lo que no se hace es prometer un número antes de medirlo.</div>
 </div>
-<form action="mailto:pedrow012@gmail.com" method="post" enctype="text/plain">
-<input type="text" name="pregunta" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta" required>
-<button type="submit">Enviar</button>
-</form>
-<p class="nota">El botón abre tu programa de correo con la pregunta escrita: aquí no hay servidor ni cuentas,
-y por eso no se finge una conversación en vivo. <a href="https://github.com/pedrow012-svg/el-taller/issues">También se puede dejar en el registro público del taller.</a></p>
+<p style="margin:1.4rem 0"><a class="boton" style="display:inline-block;padding:.7rem 1.3rem;border:2px solid currentColor;border-radius:.4rem;text-decoration:none;font-weight:700" href="https://github.com/pedrow012-svg/el-taller/discussions">Preguntar en el registro público del taller</a></p>
+<p class="nota">Aquí no hay servidor ni cuentas: la pregunta se deja en el <strong>registro público</strong>
+del taller (GitHub Discussions), a la vista de todos, y se contesta ahí mismo con su fecha. Lo que se aprende
+en el hilo, si vale, acaba además en el artículo. Los <em>issues</em> se quedan para los fallos concretos.</p>
 </section>"""
 
 
@@ -53,12 +105,14 @@ PLANTILLA = """<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="google-site-verification" content="STZHGIxNZcrQlTB4OGM90fCpiz5AYfo35sD9MkqIc1Q">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{titulo} · El Taller</title>
+<title>{titulo_seo} · El Taller</title>
 <meta name="description" content="{resumen}">
-<meta property="og:title" content="{titulo}">
+<meta property="og:title" content="{titulo_seo}">
 <meta property="og:description" content="{resumen}">
 <meta property="og:type" content="article">
+{cabeza}
 <style>{css}</style>
 </head>
 <body>
@@ -71,9 +125,15 @@ PLANTILLA = """<!doctype html>
 <p class="entradilla">{resumen}</p>
 {cuerpo}
 </article>
+<p class="nota" style="margin:1.6rem 0;padding:1rem 1.1rem;border-left:3px solid currentColor">
+¿Un fallo en las cifras, o algo que añadir? Se discute en el <strong>registro público del taller</strong>:
+el hilo queda escrito, con su fecha, pegado a este artículo — y se puede leer sin cuenta.
+<a href="https://github.com/pedrow012-svg/el-taller/discussions/new?category=general&amp;title={titulo_url}">Abrir el hilo de este artículo</a></p>
+
 {vecinos}
 {pie}
 </main>
+<script>new Image().src="https://pop-os.tail969758.ts.net:8443/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
 </body>
 </html>
 """
@@ -82,9 +142,13 @@ PORTADA = """<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="google-site-verification" content="STZHGIxNZcrQlTB4OGM90fCpiz5AYfo35sD9MkqIc1Q">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Temas · El Taller</title>
 <meta name="description" content="Medidas reales de modelos de lenguaje en hardware de casa.">
+<meta property="og:title" content="Temas · El Taller">
+<meta property="og:description" content="Medidas reales de modelos de lenguaje en hardware de casa.">
+{cabeza}
 <style>{css}</style>
 </head>
 <body>
@@ -107,6 +171,7 @@ las sacó, y lo que se rompió por el camino. Cuando algo no se pudo medir, aqu�
 {chat}
 {pie}
 </main>
+<script>new Image().src="https://pop-os.tail969758.ts.net:8443/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
 </body>
 </html>
 """
@@ -143,35 +208,6 @@ def envuelve_tablas(cuerpo_html):
             .replace("</table>", "</table></div>"))
 
 
-# ===========================================================================
-# 19-11-2026 · ESTA DIRECCION ES UN ESPEJO, Y LO DICE.
-# Decision de Pedro: la casa es `taller.dantehef.dev`. Esta copia existe para
-# ensenarla sin tocar la buena, pero si Google la indexa compite con la otra y
-# reparte la fuerza entre dos. => se marca `noindex` y se declara la canonica
-# al dominio: el buscador ve la copia, la lee si quiere, y consolida en la casa.
-# ===========================================================================
-CASA = "https://taller.dantehef.dev"
-
-MARCAS_ESPEJO = ('<meta name="robots" content="noindex, follow">\n'
-                 '<link rel="canonical" href="%s/%s">')
-
-
-def marca_espejo():
-    """Mete el noindex y la canonica en cada pagina construida. Idempotente."""
-    tocadas = 0
-    for ruta in sorted(glob.glob(os.path.join(SITIO, "*.html"))):
-        pagina = open(ruta, encoding="utf-8").read()
-        if "marca-espejo" in pagina:
-            continue
-        nombre = os.path.basename(ruta)
-        destino = "" if nombre == "index.html" else nombre
-        marcas = "<!-- marca-espejo -->\n" + MARCAS_ESPEJO % (CASA, destino)
-        pagina = pagina.replace("</head>", marcas + "\n</head>", 1)
-        open(ruta, "w", encoding="utf-8").write(pagina)
-        tocadas += 1
-    print("  OK espejo marcado: noindex + canonica a %s en %d paginas" % (CASA, tocadas))
-
-
 def main():
     os.makedirs(SITIO, exist_ok=True)
     css = open(CSS, encoding="utf-8").read()
@@ -183,7 +219,19 @@ def main():
         titulo = meta.get("titulo") or os.path.basename(ruta).replace("-", " ").replace(".md", "")
         entradas.append({
             "fecha": meta.get("fecha", ""),
+            # 01-12-2026 · EL SITEMAP Y EL JSON-LD DECÍAN «NO HE CAMBIADO» AUNQUE EL
+            # ARTÍCULO SE HUBIERA CORREGIDO: los dos usaban sólo la fecha de publicación.
+            # Medido hoy en Search Console: el 07 se reescribió entero y el sitemap seguía
+            # anunciando 22-11 ⇒ Google no tenía motivo para volver a rastrearlo.
+            # `actualizado:` es opcional en la cabecera; si no está, manda `fecha`.
+            "actualizado": max(meta.get("fecha", ""), meta.get("actualizado", "") or ""),
             "titulo": titulo,
+            # 01-12-2026 · EL <title> Y EL <h1> ERAN EL MISMO TEXTO. Medido en Search Console:
+            # de las 11 páginas, la única que Google indexó era la única con el título por
+            # debajo de 60 caracteres (54 con el sufijo « · El Taller»); las demás iban de 87
+            # a 116 y Google las tenía «rastreadas sin indexar». `titulo_seo:` es opcional:
+            # cambia SÓLO lo que ve el buscador y la pestaña; el titular del artículo no se toca.
+            "titulo_seo": meta.get("titulo_seo") or titulo,
             "resumen": meta.get("resumen", ""),
             "tema": meta.get("tema", "medidas"),
             "nombre": os.path.basename(ruta).replace(".md", ".html"),
@@ -191,7 +239,10 @@ def main():
             "cuerpo": cuerpo,
         })
 
-    entradas.sort(key=lambda e: e["fecha"], reverse=True)
+    # Fecha descendente; y entre los del mismo día, el número del fichero descendente
+    # (el último que se escribió arriba). Sin esto, tres artículos publicados el mismo
+    # día se ordenaban alfabéticamente y el «último» salía detrás de los otros dos.
+    entradas.sort(key=lambda e: (e["fecha"], e["nombre"]), reverse=True)
 
     # ── cada artículo, con sus vecinos (el anterior y el siguiente en el tiempo) ──
     for i, e in enumerate(entradas):
@@ -210,8 +261,27 @@ def main():
         cuerpo_html = envuelve_tablas(
             markdown.markdown(e["cuerpo"], extensions=["tables", "fenced_code", "smarty"]))
 
+        jsonld = {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": limpia_titulo(e["titulo"]),
+            "description": e["resumen"],
+            "url": "%s/%s" % (BASE, e["nombre"]),
+            "mainEntityOfPage": "%s/%s" % (BASE, e["nombre"]),
+            "datePublished": e["fecha"],
+            "dateModified": e["actualizado"],
+            "inLanguage": "es",
+            "image": "%s/img/portada-ia.jpg" % BASE,
+            "author": {"@type": "Person", "name": "Pedro", "url": BASE},
+            "publisher": ORGANIZACION,
+            "keywords": e["tema"],
+        }
         pagina = PLANTILLA.format(
             titulo=html.escape(limpia_titulo(e["titulo"])),
+            titulo_seo=html.escape(limpia_titulo(e["titulo_seo"])),
+            titulo_url=_quote(limpia_titulo(e["titulo_seo"]), safe=""),
+            cabeza=cabeza(limpia_titulo(e["titulo"]), e["resumen"], e["nombre"],
+                          tipo="article", fecha=e["fecha"], jsonld=jsonld),
             fecha=html.escape(e["fecha"]),
             resumen=html.escape(e["resumen"]),
             tema=html.escape(e["tema"]),
@@ -228,17 +298,32 @@ def main():
 
     lista = "\n".join(
         '<li class="tarjeta">'
-        '<span class="num">%02d</span>'
+        '<span class="num">%s</span>'
         '<h2><a href="%s">%s</a></h2>'
         '<p class="resumen">%s</p>'
         '<p class="pie"><span>%s</span><span>%d min</span></p>'
-        '</li>' % (len(entradas) - i, e["nombre"],
+        '</li>' % (e["nombre"][:2], e["nombre"],
                    html.escape(limpia_titulo(e["titulo"])), html.escape(e["resumen"]),
                    html.escape(e["fecha"]), e["minutos"])
         for i, e in enumerate(entradas))
 
+    jsonld_indice = {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": NOMBRE_COMPLETO,
+        "url": BASE + "/temas.html",
+        "inLanguage": "es",
+        "description": "Pruebas de modelos de lenguaje sobre máquina casera. Datos públicos y contrastables.",
+        "publisher": ORGANIZACION,
+        "blogPost": [{"@type": "BlogPosting", "headline": limpia_titulo(e["titulo"]),
+                      "url": "%s/%s" % (BASE, e["nombre"]), "datePublished": e["fecha"]}
+                     for e in entradas],
+    }
     with open(os.path.join(SITIO, "temas.html"), "w", encoding="utf-8") as f:
         f.write(PORTADA.format(css=css, lista=lista, cuantos=len(entradas),
+                               cabeza=cabeza("Temas", "Medidas reales de modelos de lenguaje "
+                                             "en hardware de casa.", "temas.html",
+                                             jsonld=jsonld_indice),
                                cabecera=CABECERA.format(sello=SELLO), pie=PIE,
                                chat=CHAT.format(cuantos=len(entradas))))
     print("  ✅ temas.html (%d artículos)" % len(entradas))
@@ -253,16 +338,39 @@ def main():
     # 17-11-2026 · El nombre propio del taller. GitHub Pages lee esto para saber
     # qué dominio sirve: si se pierde al reconstruir, el sitio vuelve a la dirección
     # fea de github.io y el certificado deja de aplicar.
-    # 19-11-2026 · SIN CNAME A PROPÓSITO: este prototipo vive en una dirección de
-    # github.io y NO debe reclamar taller.dantehef.dev, que ya sirve la web en pie.
-    # Cuando se le dé dominio propio, se añade aquí y en el DNS, con la palabra de Pedro.
-    cname = os.path.join(SITIO, "CNAME")
-    if os.path.exists(cname):
-        os.remove(cname)
-    print("  ✅ sin CNAME: vive en github.io")
+    with open(os.path.join(SITIO, "CNAME"), "w", encoding="utf-8") as f:
+        f.write("taller.dantehef.dev\n")
+    print("  ✅ CNAME (taller.dantehef.dev)")
 
-    # y que se declare espejo: la casa es taller.dantehef.dev
-    marca_espejo()
+    # ── lo que un buscador necesita para encontrar y ordenar el sitio ──
+    with open(os.path.join(SITIO, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % BASE)
+    print("  ✅ robots.txt")
+
+    hoy = max((e["fecha"] for e in entradas if e["fecha"]), default="")
+    urls = [("", hoy, "1.0", "weekly"), ("temas.html", hoy, "0.9", "weekly")]
+    urls += [(e["nombre"], e["actualizado"], "0.8", "monthly") for e in entradas]
+    cuerpo_sitemap = "\n".join(
+        "  <url><loc>%s/%s</loc><lastmod>%s</lastmod>"
+        "<changefreq>%s</changefreq><priority>%s</priority></url>"
+        % (BASE, r, f, c, p) for r, f, p, c in urls if f)
+    with open(os.path.join(SITIO, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n'
+                % cuerpo_sitemap)
+    print("  ✅ sitemap.xml (%d URLs)" % len(urls))
+
+    # 20-11-2026 · LA CLAVE DE INDEXNOW. Un fichero de texto en la raiz con una cadena
+    # aleatoria: es la prueba de que el sitio es nuestro cuando avisamos a Bing y Yandex
+    # de que hay URLs nuevas. Sin este fichero el aviso se rechaza. No sirve para nada
+    # mas, no se lee, no se enlaza: existe solo para que ellos puedan comprobarlo.
+    with open(os.path.join(SITIO, INDEXNOW_CLAVE + ".txt"), "w", encoding="utf-8") as f:
+        f.write(INDEXNOW_CLAVE + chr(10))
+    print("  \u2705 " + INDEXNOW_CLAVE + ".txt (la clave de IndexNow)")
+
+    with open(os.path.join(SITIO, "favicon.svg"), "w", encoding="utf-8") as f:
+        f.write(FAVICON)
+    print("  ✅ favicon.svg")
 
 
 if __name__ == "__main__":

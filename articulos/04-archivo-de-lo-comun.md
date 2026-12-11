@@ -1,4 +1,5 @@
 titulo: El archivo de lo común existe. Y el modelo distingue mucho peor un eccema que un tumor
+titulo_seo: Lo común existe: el modelo lo distingue peor
 fecha: 2026-11-17
 resumen: 3.061 casos con diagnóstico de dermatólogo, de enfermedades comunes. Medidos con el mismo motor de nuestro visor: 42 % de acierto al primer parecido, frente al 77 % en lesiones tumorales.
 
@@ -203,7 +204,7 @@ preguntando.** Saber cuál es cuál es exactamente lo que hace útil la herramie
 
 ## Los ficheros
 
-- Medidor: `~/Orfeo_Core/medidas/mide_acierto_scin.py`
+- Medidor: `medidas/mide_acierto_scin.py` (script de medición; no se publica, pero el método está descrito arriba)
 - Muestra medida y vectores en caché: `scin_piloto/` (425 fotos, 511 MB)
 - **Corpus completo medido: `scin_completo/` (3.061 fotos, una por caso, 3,7 GB)**; la salida, en
   `medida_completa.txt`

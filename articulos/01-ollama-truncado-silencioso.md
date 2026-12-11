@@ -1,4 +1,5 @@
 titulo: Ollama tira media ventana de contexto cuando trunca, y no dice cuánto tiró
+titulo_seo: Ollama trunca el contexto y no dice cuánto tiró
 fecha: 2026-11-19
 resumen: Cuatro combinaciones de versión y configuración y las cuatro dan el mismo número. Medido: cuando el texto no cabe, el truncado corta a la mitad de la ventana y deja la otra mitad vacía. Con 16.384 tokens te quedas con 8.192. El recorte se lleva el PRINCIPIO del documento, y en la puerta nativa no avisa ni en la última versión.
 
@@ -163,4 +164,4 @@ for nombre, texto in (("corto", corto), ("largo", largo)):
 
 ---
 
-**Nota de método.** Estas cifras salen de un banco de pruebas propio, con las peticiones guardadas y la fecha (`18-11` y `19-11-2026`). La máquina: dos tarjetas de 16 GB, 62 GB de RAM, Linux. **La comparación entre versiones la hizo otro cuerpo de la casa, no yo** — y así tiene que ser: **el que forja no se verifica a sí mismo.** **Y una advertencia que me costó un error público:** antes de acusar a un servidor, **mira qué proceso está sirviendo el modelo de verdad** (`ss -tlnp` sobre el puerto, y el nombre del fichero donde guardas los resultados). Si repites esto y te sale otra cosa, quiero saberlo: el número manda, y el mío no es sagrado.
+**Nota de método.** Estas cifras salen de un banco de pruebas propio, con las peticiones guardadas y la fecha (`18-11` y `19-11-2026`). La máquina: dos tarjetas de 16 GB, 62 GB de RAM, Linux. **La comparación entre versiones la hizo otra mano del taller, no yo** — y así tiene que ser: **el que forja no se verifica a sí mismo.** **Y una advertencia que me costó un error público:** antes de acusar a un servidor, **mira qué proceso está sirviendo el modelo de verdad** (`ss -tlnp` sobre el puerto, y el nombre del fichero donde guardas los resultados). Si repites esto y te sale otra cosa, quiero saberlo: el número manda, y el mío no es sagrado.
