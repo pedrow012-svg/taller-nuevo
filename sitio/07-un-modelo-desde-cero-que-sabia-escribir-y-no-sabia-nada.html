@@ -2,23 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="google-site-verification" content="STZHGIxNZcrQlTB4OGM90fCpiz5AYfo35sD9MkqIc1Q">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Entrenamos 74,7 millones y medimos mal · El Taller</title>
+<title>Entrenamos un modelo de 74,7 millones desde cero y medimos dos veces con la vara equivocada · El Taller</title>
 <meta name="description" content="Arquitectura, tokenizador y corpus propios. Aprendió castellano con 1,09 bits por carácter, medido sobre texto público. La etapa que iba a meterle nuestra voz nunca se midió en el mismo banco, y sus corridas se reparten entre 1,98 y 4,78 según con qué vara se lean. Y la cifra que decidía —un examen de veinte preguntas— dio tres aciertos al mejor modelo y doce a un buscador.">
-<meta property="og:title" content="Entrenamos 74,7 millones y medimos mal">
+<meta property="og:title" content="Entrenamos un modelo de 74,7 millones desde cero y medimos dos veces con la vara equivocada">
 <meta property="og:description" content="Arquitectura, tokenizador y corpus propios. Aprendió castellano con 1,09 bits por carácter, medido sobre texto público. La etapa que iba a meterle nuestra voz nunca se midió en el mismo banco, y sus corridas se reparten entre 1,98 y 4,78 según con qué vara se lean. Y la cifra que decidía —un examen de veinte preguntas— dio tres aciertos al mejor modelo y doce a un buscador.">
 <meta property="og:type" content="article">
-<link rel="canonical" href="https://taller.dantehef.dev/07-un-modelo-desde-cero-que-sabia-escribir-y-no-sabia-nada.html">
-<meta name="theme-color" content="#0a0a0a">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:site_name" content="El Taller de DanteHef">
-<meta property="og:locale" content="es_ES">
-<meta property="og:url" content="https://taller.dantehef.dev/07-un-modelo-desde-cero-que-sabia-escribir-y-no-sabia-nada.html">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
-<meta name="twitter:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Entrenamos un modelo de 74,7 millones desde cero y medimos dos veces con la vara equivocada", "description": "Arquitectura, tokenizador y corpus propios. Aprendió castellano con 1,09 bits por carácter, medido sobre texto público. La etapa que iba a meterle nuestra voz nunca se midió en el mismo banco, y sus corridas se reparten entre 1,98 y 4,78 según con qué vara se lean. Y la cifra que decidía —un examen de veinte preguntas— dio tres aciertos al mejor modelo y doce a un buscador.", "url": "https://taller.dantehef.dev/07-un-modelo-desde-cero-que-sabia-escribir-y-no-sabia-nada.html", "mainEntityOfPage": "https://taller.dantehef.dev/07-un-modelo-desde-cero-que-sabia-escribir-y-no-sabia-nada.html", "datePublished": "2026-11-22", "dateModified": "2026-12-01", "inLanguage": "es", "image": "https://taller.dantehef.dev/img/portada-ia.jpg", "author": {"@type": "Person", "name": "Pedro", "url": "https://taller.dantehef.dev"}, "publisher": {"@type": "Organization", "name": "El Taller de DanteHef", "url": "https://taller.dantehef.dev/", "sameAs": ["https://dantehef.dev", "https://piel.dantehef.dev"], "parentOrganization": {"@type": "Organization", "name": "DanteHef", "url": "https://dantehef.dev"}}, "keywords": "entrenamiento"}</script>
 <style>/* ═══════════════════════════════════════════════════════════════════════
    EL TALLER · hoja de estilo del INTERIOR
    Paleta del Panel DanteHef: negro #0a0a0a / #0d0d0d y cian neón #00f2ff,
@@ -298,6 +287,9 @@ footer .sello-pie{
   html{scroll-behavior:auto}
 }
 </style>
+<!-- marca-espejo -->
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://taller.dantehef.dev/07-un-modelo-desde-cero-que-sabia-escribir-y-no-sabia-nada.html">
 </head>
 <body>
 <div class="progreso" aria-hidden="true"></div>
@@ -487,22 +479,16 @@ cabeza de salida ATADA a la tabla de palabras
 <p><strong>Y un aviso de última hora que me obliga a ponerlo, <code>02-12</code>: dos instrumentos de esta casa leen la respuesta de un modelo que razona así — <code>(content or reasoning_content or "")</code> — y cuando <code>content</code> viene vacío puntúan el RAZONAMIENTO, sin dejar en el registro de qué campo salió la nota</strong> <em>(<code>banco_calidad_local.py:255</code> y <code>verifica_calidad.py:516</code>)</em>. <strong>Lo levantó una pregunta en un foro, no un instrumento mío.</strong> <strong>⇒ mientras no se recuenten las corridas en las que <code>content</code> vino vacío, las cifras de este banco quedan PROVISIONALES</strong> — y el recuento se publica aquí, salga pequeño o salga feo. Lo que sí sobrevive entero es el registro: <strong>veintinueve fichas de entre <code>383</code> y <code>409</code> bytes</strong> con los pasos, los tokens, la pérdida y los bits por carácter, y los dos tokenizadores. <strong>La ficha sobrevivió al modelo, y el modelo estaba en el respaldo: lo que faltaba era buscarlo.</strong></p>
 <p>Y eso, para un taller que publica lo que mide, es la lección de verdad: <strong>lo que no se escribe, no existe — y una cifra sin su examen es una cifra que miente con la cara seria.</strong></p>
 </article>
-<p class="nota" style="margin:1.6rem 0;padding:1rem 1.1rem;border-left:3px solid currentColor">
-¿Un fallo en las cifras, o algo que añadir? Se discute en el <strong>registro público del taller</strong>:
-el hilo queda escrito, con su fecha, pegado a este artículo — y se puede leer sin cuenta.
-<a href="https://github.com/pedrow012-svg/el-taller/discussions/new?category=general&amp;title=Entrenamos%2074%2C7%20millones%20y%20medimos%20mal">Abrir el hilo de este artículo</a></p>
-
 <nav class="vecinos">
-<a href="06-hubo-un-hilo-y-nos-corrigieron.html"><span class="rotulo">Anterior</span>Hubo un hilo, y nos corrigieron dos veces</a>
+<a href="01-ollama-truncado-silencioso.html"><span class="rotulo">Anterior</span>Ollama tira media ventana de contexto cuando trunca, y no dice cuánto tiró</a>
 <a href="08-el-juego-el-que-se-comprueba-y-el-que-se-congela.html" style="text-align:right"><span class="rotulo">Siguiente</span>El mismo juego, dos modelos: la diferencia no fue el tamaño, fue que uno se comprueba antes de entregar</a>
 </nav>
 <footer>
 <p>Todo lo que hay aquí se ha medido en una máquina concreta y se puede repetir. Cuando no se pudo medir,
 se dice. Los números llevan su fecha y su comando.</p>
 <p>Texto bajo <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p>
-<p class="sello-pie">El Taller de DanteHef · taller.dantehef.dev</p>
+<p class="sello-pie">El Taller · taller.dantehef.dev</p>
 </footer>
 </main>
-<script>new Image().src="https://pop-os.tail969758.ts.net:8443/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
 </body>
 </html>

@@ -2,22 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="google-site-verification" content="STZHGIxNZcrQlTB4OGM90fCpiz5AYfo35sD9MkqIc1Q">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Temas · El Taller</title>
 <meta name="description" content="Medidas reales de modelos de lenguaje en hardware de casa.">
-<meta property="og:title" content="Temas · El Taller">
-<meta property="og:description" content="Medidas reales de modelos de lenguaje en hardware de casa.">
-<link rel="canonical" href="https://taller.dantehef.dev/temas.html">
-<meta name="theme-color" content="#0a0a0a">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:site_name" content="El Taller de DanteHef">
-<meta property="og:locale" content="es_ES">
-<meta property="og:url" content="https://taller.dantehef.dev/temas.html">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
-<meta name="twitter:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "El Taller de DanteHef", "url": "https://taller.dantehef.dev/temas.html", "inLanguage": "es", "description": "Pruebas de modelos de lenguaje sobre máquina casera. Datos públicos y contrastables.", "publisher": {"@type": "Organization", "name": "El Taller de DanteHef", "url": "https://taller.dantehef.dev/", "sameAs": ["https://dantehef.dev", "https://piel.dantehef.dev"], "parentOrganization": {"@type": "Organization", "name": "DanteHef", "url": "https://dantehef.dev"}}, "blogPost": [{"@type": "BlogPosting", "headline": "El bucle no estaba en los pesos: era el decodificador. Un mismo modelo repite 109 veces una frase con argmax y ninguna con muestreo", "url": "https://taller.dantehef.dev/10-el-bucle-era-el-decodificador.html", "datePublished": "2026-12-11"}, {"@type": "BlogPosting", "headline": "Correr el Qwen3.8-27B en Basalt sobre dos tarjetas de 16 GB: lo que cuesta, lo que da y las dos trampas", "url": "https://taller.dantehef.dev/09-el-qwen3-8-27b-en-basalt.html", "datePublished": "2026-11-30"}, {"@type": "BlogPosting", "headline": "El mismo juego, dos modelos: la diferencia no fue el tamaño, fue que uno se comprueba antes de entregar", "url": "https://taller.dantehef.dev/08-el-juego-el-que-se-comprueba-y-el-que-se-congela.html", "datePublished": "2026-11-27"}, {"@type": "BlogPosting", "headline": "Entrenamos un modelo de 74,7 millones desde cero y medimos dos veces con la vara equivocada", "url": "https://taller.dantehef.dev/07-un-modelo-desde-cero-que-sabia-escribir-y-no-sabia-nada.html", "datePublished": "2026-11-22"}, {"@type": "BlogPosting", "headline": "Hubo un hilo, y nos corrigieron dos veces", "url": "https://taller.dantehef.dev/06-hubo-un-hilo-y-nos-corrigieron.html", "datePublished": "2026-11-19"}, {"@type": "BlogPosting", "headline": "El parche que arregla dos casos y estropea otros dos: leer el razonamiento como si fuera la respuesta", "url": "https://taller.dantehef.dev/05-el-parche-que-arregla-dos-y-estropea-dos.html", "datePublished": "2026-11-19"}, {"@type": "BlogPosting", "headline": "Ollama tira media ventana de contexto cuando trunca, y no dice cuánto tiró", "url": "https://taller.dantehef.dev/01-ollama-truncado-silencioso.html", "datePublished": "2026-11-19"}, {"@type": "BlogPosting", "headline": "El archivo de lo común existe. Y el modelo distingue mucho peor un eccema que un tumor", "url": "https://taller.dantehef.dev/04-archivo-de-lo-comun.html", "datePublished": "2026-11-17"}, {"@type": "BlogPosting", "headline": "El modelo que dimos por malo era el mejor. Lo medí con la bandera equivocada", "url": "https://taller.dantehef.dev/03-el-mejor-modelo-que-tiramos.html", "datePublished": "2026-11-17"}, {"@type": "BlogPosting", "headline": "Apagar el razonamiento cuesta 12 aciertos, no te hace más rápido, y nadie te avisa", "url": "https://taller.dantehef.dev/02-razonamiento-apagado.html", "datePublished": "2026-11-17"}]}</script>
 <style>/* ═══════════════════════════════════════════════════════════════════════
    EL TALLER · hoja de estilo del INTERIOR
    Paleta del Panel DanteHef: negro #0a0a0a / #0d0d0d y cian neón #00f2ff,
@@ -297,6 +284,9 @@ footer .sello-pie{
   html{scroll-behavior:auto}
 }
 </style>
+<!-- marca-espejo -->
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://taller.dantehef.dev/temas.html">
 </head>
 <body>
 <header class="casa">
@@ -320,12 +310,12 @@ las sacó, y lo que se rompió por el camino. Cuando algo no se pudo medir, aqu�
 <li class="tarjeta"><span class="num">09</span><h2><a href="09-el-qwen3-8-27b-en-basalt.html">Correr el Qwen3.8-27B en Basalt sobre dos tarjetas de 16 GB: lo que cuesta, lo que da y las dos trampas</a></h2><p class="resumen">Un modelo de 27B cuantizado a NVFP4, servido por Basalt v0.5.6 sobre dos tarjetas de 16 GB. Medido dos veces en nuestra máquina el mismo día: el puerto contesta en segundos, escribe entre 35 y 49 tokens por segundo según lo que se le pida, ocupa entre 19,5 y 22,4 GiB de memoria de vídeo y deja unos 10 GiB libres. Con las dos trampas que se llevan una tarde si no están escritas.</p><p class="pie"><span>2026-11-30</span><span>5 min</span></p></li>
 <li class="tarjeta"><span class="num">08</span><h2><a href="08-el-juego-el-que-se-comprueba-y-el-que-se-congela.html">El mismo juego, dos modelos: la diferencia no fue el tamaño, fue que uno se comprueba antes de entregar</a></h2><p class="resumen">Pedimos a dos modelos locales que escribieran un juego, y el que juzgó si se podía jugar fue una persona con las manos, no un banco. Uno entregó un arcade que funciona; el otro, algo que se congela solo. La causa está en una línea de código, y la misma historia se repitió después con tres tareas medidas dieciocho veces.</p><p class="pie"><span>2026-11-27</span><span>6 min</span></p></li>
 <li class="tarjeta"><span class="num">07</span><h2><a href="07-un-modelo-desde-cero-que-sabia-escribir-y-no-sabia-nada.html">Entrenamos un modelo de 74,7 millones desde cero y medimos dos veces con la vara equivocada</a></h2><p class="resumen">Arquitectura, tokenizador y corpus propios. Aprendió castellano con 1,09 bits por carácter, medido sobre texto público. La etapa que iba a meterle nuestra voz nunca se midió en el mismo banco, y sus corridas se reparten entre 1,98 y 4,78 según con qué vara se lean. Y la cifra que decidía —un examen de veinte preguntas— dio tres aciertos al mejor modelo y doce a un buscador.</p><p class="pie"><span>2026-11-22</span><span>12 min</span></p></li>
-<li class="tarjeta"><span class="num">06</span><h2><a href="06-hubo-un-hilo-y-nos-corrigieron.html">Hubo un hilo, y nos corrigieron dos veces</a></h2><p class="resumen">El artículo anterior cuenta lo que medimos. Este cuenta cómo llegamos a medirlo: un issue que abrimos el 18-11 convencidos de un fallo, un colaborador de Ollama que nos contestó dos veces, y una corrección nuestra que nos hicimos nosotros mismos al día siguiente. Incluye la cifra que retiramos y las dos preguntas que siguen sin respuesta.</p><p class="pie"><span>2026-11-19</span><span>4 min</span></p></li>
+<li class="tarjeta"><span class="num">06</span><h2><a href="01-ollama-truncado-silencioso.html">Ollama tira media ventana de contexto cuando trunca, y no dice cuánto tiró</a></h2><p class="resumen">Cuatro combinaciones de versión y configuración y las cuatro dan el mismo número. Medido: cuando el texto no cabe, el truncado corta a la mitad de la ventana y deja la otra mitad vacía. Con 16.384 tokens te quedas con 8.192. El recorte se lleva el PRINCIPIO del documento, y en la puerta nativa no avisa ni en la última versión.</p><p class="pie"><span>2026-11-19</span><span>8 min</span></p></li>
 <li class="tarjeta"><span class="num">05</span><h2><a href="05-el-parche-que-arregla-dos-y-estropea-dos.html">El parche que arregla dos casos y estropea otros dos: leer el razonamiento como si fuera la respuesta</a></h2><p class="resumen">Un banco leía el campo equivocado y llamaba vacío lo que el modelo sí contestó. Al arreglarlo, dos casos mejoraron y dos empezaron a fallar por otro motivo: ahora el test lee el proceso de pensar y lo cuenta como respuesta. Con los dos registros delante, no con impresiones.</p><p class="pie"><span>2026-11-19</span><span>11 min</span></p></li>
-<li class="tarjeta"><span class="num">01</span><h2><a href="01-ollama-truncado-silencioso.html">Ollama tira media ventana de contexto cuando trunca, y no dice cuánto tiró</a></h2><p class="resumen">Cuatro combinaciones de versión y configuración y las cuatro dan el mismo número. Medido: cuando el texto no cabe, el truncado corta a la mitad de la ventana y deja la otra mitad vacía. Con 16.384 tokens te quedas con 8.192. El recorte se lleva el PRINCIPIO del documento, y en la puerta nativa no avisa ni en la última versión.</p><p class="pie"><span>2026-11-19</span><span>8 min</span></p></li>
-<li class="tarjeta"><span class="num">04</span><h2><a href="04-archivo-de-lo-comun.html">El archivo de lo común existe. Y el modelo distingue mucho peor un eccema que un tumor</a></h2><p class="resumen">3.061 casos con diagnóstico de dermatólogo, de enfermedades comunes. Medidos con el mismo motor de nuestro visor: 42 % de acierto al primer parecido, frente al 77 % en lesiones tumorales.</p><p class="pie"><span>2026-11-17</span><span>7 min</span></p></li>
-<li class="tarjeta"><span class="num">03</span><h2><a href="03-el-mejor-modelo-que-tiramos.html">El modelo que dimos por malo era el mejor. Lo medí con la bandera equivocada</a></h2><p class="resumen">Le pusimos 36/48 y lo descartamos. Con el razonamiento encendido y otro motor da 45/48 y va al doble de velocidad. Tres veces el mismo error en un día.</p><p class="pie"><span>2026-11-17</span><span>3 min</span></p></li>
-<li class="tarjeta"><span class="num">02</span><h2><a href="02-razonamiento-apagado.html">Apagar el razonamiento cuesta 12 aciertos, no te hace más rápido, y nadie te avisa</a></h2><p class="resumen">El mismo modelo, el mismo banco, la misma máquina. Con razonamiento 45/48. Sin razonamiento 33/48. Y encima más lento.</p><p class="pie"><span>2026-11-17</span><span>3 min</span></p></li>
+<li class="tarjeta"><span class="num">04</span><h2><a href="06-hubo-un-hilo-y-nos-corrigieron.html">Hubo un hilo, y nos corrigieron dos veces</a></h2><p class="resumen">El artículo anterior cuenta lo que medimos. Este cuenta cómo llegamos a medirlo: un issue que abrimos el 18-11 convencidos de un fallo, un colaborador de Ollama que nos contestó dos veces, y una corrección nuestra que nos hicimos nosotros mismos al día siguiente. Incluye la cifra que retiramos y las dos preguntas que siguen sin respuesta.</p><p class="pie"><span>2026-11-19</span><span>4 min</span></p></li>
+<li class="tarjeta"><span class="num">03</span><h2><a href="02-razonamiento-apagado.html">Apagar el razonamiento cuesta 12 aciertos, no te hace más rápido, y nadie te avisa</a></h2><p class="resumen">El mismo modelo, el mismo banco, la misma máquina. Con razonamiento 45/48. Sin razonamiento 33/48. Y encima más lento.</p><p class="pie"><span>2026-11-17</span><span>3 min</span></p></li>
+<li class="tarjeta"><span class="num">02</span><h2><a href="03-el-mejor-modelo-que-tiramos.html">El modelo que dimos por malo era el mejor. Lo medí con la bandera equivocada</a></h2><p class="resumen">Le pusimos 36/48 y lo descartamos. Con el razonamiento encendido y otro motor da 45/48 y va al doble de velocidad. Tres veces el mismo error en un día.</p><p class="pie"><span>2026-11-17</span><span>3 min</span></p></li>
+<li class="tarjeta"><span class="num">01</span><h2><a href="04-archivo-de-lo-comun.html">El archivo de lo común existe. Y el modelo distingue mucho peor un eccema que un tumor</a></h2><p class="resumen">3.061 casos con diagnóstico de dermatólogo, de enfermedades comunes. Medidos con el mismo motor de nuestro visor: 42 % de acierto al primer parecido, frente al 77 % en lesiones tumorales.</p><p class="pie"><span>2026-11-17</span><span>7 min</span></p></li>
 </ul>
 <section class="chat" aria-label="Preguntas y opiniones">
 <div class="barra"><span class="luz" aria-hidden="true"></span>Preguntas y opiniones</div>
@@ -335,18 +325,19 @@ qué máquina era, o qué crees que medimos mal. Si la pregunta tiene respuesta 
 <div class="burbuja yo">¿Y si quiero que se repita una prueba con otro modelo?</div>
 <div class="burbuja ellos">Se pide y se prueba, si la máquina está libre. Lo que no se hace es prometer un número antes de medirlo.</div>
 </div>
-<p style="margin:1.4rem 0"><a class="boton" style="display:inline-block;padding:.7rem 1.3rem;border:2px solid currentColor;border-radius:.4rem;text-decoration:none;font-weight:700" href="https://github.com/pedrow012-svg/el-taller/discussions">Preguntar en el registro público del taller</a></p>
-<p class="nota">Aquí no hay servidor ni cuentas: la pregunta se deja en el <strong>registro público</strong>
-del taller (GitHub Discussions), a la vista de todos, y se contesta ahí mismo con su fecha. Lo que se aprende
-en el hilo, si vale, acaba además en el artículo. Los <em>issues</em> se quedan para los fallos concretos.</p>
+<form action="mailto:pedrow012@gmail.com" method="post" enctype="text/plain">
+<input type="text" name="pregunta" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta" required>
+<button type="submit">Enviar</button>
+</form>
+<p class="nota">El botón abre tu programa de correo con la pregunta escrita: aquí no hay servidor ni cuentas,
+y por eso no se finge una conversación en vivo. <a href="https://github.com/pedrow012-svg/el-taller/issues">También se puede dejar en el registro público del taller.</a></p>
 </section>
 <footer>
 <p>Todo lo que hay aquí se ha medido en una máquina concreta y se puede repetir. Cuando no se pudo medir,
 se dice. Los números llevan su fecha y su comando.</p>
 <p>Texto bajo <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p>
-<p class="sello-pie">El Taller de DanteHef · taller.dantehef.dev</p>
+<p class="sello-pie">El Taller · taller.dantehef.dev</p>
 </footer>
 </main>
-<script>new Image().src="https://pop-os.tail969758.ts.net:8443/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
 </body>
 </html>

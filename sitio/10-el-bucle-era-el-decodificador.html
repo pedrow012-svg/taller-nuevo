@@ -2,23 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="google-site-verification" content="STZHGIxNZcrQlTB4OGM90fCpiz5AYfo35sD9MkqIc1Q">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>El bucle era el decodificador, no el modelo · El Taller</title>
+<title>El bucle no estaba en los pesos: era el decodificador. Un mismo modelo repite 109 veces una frase con argmax y ninguna con muestreo · El Taller</title>
 <meta name="description" content="Seis modelos entrenados en casa, de 70 a 168 millones de parámetros (sin la tabla de embeddings). Con el mismo modelo, el mismo arranque y 130 palabras, argmax repite la misma frase hasta 109 veces y el muestreo a temperatura 0,8 no repite ninguna. Ciento cuarenta y cuatro generaciones con argmax, dieciocho con bucle; trescientas sesenta con muestreo, cero. Y el que más repite es el que mejor predice texto. Con las tres salvedades que impiden leer esto como una ley, y una prueba con un modelo público que no lo reproduce.">
-<meta property="og:title" content="El bucle era el decodificador, no el modelo">
+<meta property="og:title" content="El bucle no estaba en los pesos: era el decodificador. Un mismo modelo repite 109 veces una frase con argmax y ninguna con muestreo">
 <meta property="og:description" content="Seis modelos entrenados en casa, de 70 a 168 millones de parámetros (sin la tabla de embeddings). Con el mismo modelo, el mismo arranque y 130 palabras, argmax repite la misma frase hasta 109 veces y el muestreo a temperatura 0,8 no repite ninguna. Ciento cuarenta y cuatro generaciones con argmax, dieciocho con bucle; trescientas sesenta con muestreo, cero. Y el que más repite es el que mejor predice texto. Con las tres salvedades que impiden leer esto como una ley, y una prueba con un modelo público que no lo reproduce.">
 <meta property="og:type" content="article">
-<link rel="canonical" href="https://taller.dantehef.dev/10-el-bucle-era-el-decodificador.html">
-<meta name="theme-color" content="#0a0a0a">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:site_name" content="El Taller de DanteHef">
-<meta property="og:locale" content="es_ES">
-<meta property="og:url" content="https://taller.dantehef.dev/10-el-bucle-era-el-decodificador.html">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
-<meta name="twitter:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "El bucle no estaba en los pesos: era el decodificador. Un mismo modelo repite 109 veces una frase con argmax y ninguna con muestreo", "description": "Seis modelos entrenados en casa, de 70 a 168 millones de parámetros (sin la tabla de embeddings). Con el mismo modelo, el mismo arranque y 130 palabras, argmax repite la misma frase hasta 109 veces y el muestreo a temperatura 0,8 no repite ninguna. Ciento cuarenta y cuatro generaciones con argmax, dieciocho con bucle; trescientas sesenta con muestreo, cero. Y el que más repite es el que mejor predice texto. Con las tres salvedades que impiden leer esto como una ley, y una prueba con un modelo público que no lo reproduce.", "url": "https://taller.dantehef.dev/10-el-bucle-era-el-decodificador.html", "mainEntityOfPage": "https://taller.dantehef.dev/10-el-bucle-era-el-decodificador.html", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "inLanguage": "es", "image": "https://taller.dantehef.dev/img/portada-ia.jpg", "author": {"@type": "Person", "name": "Pedro", "url": "https://taller.dantehef.dev"}, "publisher": {"@type": "Organization", "name": "El Taller de DanteHef", "url": "https://taller.dantehef.dev/", "sameAs": ["https://dantehef.dev", "https://piel.dantehef.dev"], "parentOrganization": {"@type": "Organization", "name": "DanteHef", "url": "https://dantehef.dev"}}, "keywords": "medidas"}</script>
 <style>/* ═══════════════════════════════════════════════════════════════════════
    EL TALLER · hoja de estilo del INTERIOR
    Paleta del Panel DanteHef: negro #0a0a0a / #0d0d0d y cian neón #00f2ff,
@@ -298,6 +287,9 @@ footer .sello-pie{
   html{scroll-behavior:auto}
 }
 </style>
+<!-- marca-espejo -->
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://taller.dantehef.dev/10-el-bucle-era-el-decodificador.html">
 </head>
 <body>
 <div class="progreso" aria-hidden="true"></div>
@@ -479,11 +471,6 @@ temperatura 0,8   rep5 = 1     «…y abrió el menú del blog. Después, los de
 <p>Si el primero da un número alto y el segundo da 1, el bucle que ibas a arreglar en el script de entrenamiento no estaba en el script de entrenamiento. Y eso ahorra un día, que es de lo que va esto.</p>
 <p>El instrumento que produjo las tablas está en <a href="https://github.com/pedrow012-svg/el-taller/blob/main/codigo/rep5/rep5_harness.py"><code>rep5_harness.py</code></a> (corre N arranques por M semillas por K modelos y vuelca los valores crudos, y funciona con cualquier modelo causal de <code>transformers</code>) y la vara en <a href="https://github.com/pedrow012-svg/el-taller/blob/main/codigo/rep5/rep5_metric.py"><code>rep5_metric.py</code></a>. Ahí mismo están los <a href="https://github.com/pedrow012-svg/el-taller/tree/main/codigo/rep5">datos crudos y el LEEME</a> con sus huellas: <strong>18 de 144</strong> y <strong>0 de 360</strong> se recalculan desde el JSON sin creerme. Y los tres textos que cito —el del bucle, las tres continuaciones del barrido y la prueba con el modelo público— están guardados uno a uno en <a href="https://github.com/pedrow012-svg/el-taller/tree/main/codigo/rep5/datos"><code>codigo/rep5/datos</code></a>, con su huella en la tabla: una cita que no se puede abrir no es una cita, es una memoria.</p>
 </article>
-<p class="nota" style="margin:1.6rem 0;padding:1rem 1.1rem;border-left:3px solid currentColor">
-¿Un fallo en las cifras, o algo que añadir? Se discute en el <strong>registro público del taller</strong>:
-el hilo queda escrito, con su fecha, pegado a este artículo — y se puede leer sin cuenta.
-<a href="https://github.com/pedrow012-svg/el-taller/discussions/new?category=general&amp;title=El%20bucle%20era%20el%20decodificador%2C%20no%20el%20modelo">Abrir el hilo de este artículo</a></p>
-
 <nav class="vecinos">
 <a href="09-el-qwen3-8-27b-en-basalt.html"><span class="rotulo">Anterior</span>Correr el Qwen3.8-27B en Basalt sobre dos tarjetas de 16 GB: lo que cuesta, lo que da y las dos trampas</a>
 </nav>
@@ -491,9 +478,8 @@ el hilo queda escrito, con su fecha, pegado a este artículo — y se puede leer
 <p>Todo lo que hay aquí se ha medido en una máquina concreta y se puede repetir. Cuando no se pudo medir,
 se dice. Los números llevan su fecha y su comando.</p>
 <p>Texto bajo <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p>
-<p class="sello-pie">El Taller de DanteHef · taller.dantehef.dev</p>
+<p class="sello-pie">El Taller · taller.dantehef.dev</p>
 </footer>
 </main>
-<script>new Image().src="https://pop-os.tail969758.ts.net:8443/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
 </body>
 </html>
